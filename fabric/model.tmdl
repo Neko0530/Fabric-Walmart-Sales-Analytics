@@ -1,0 +1,74 @@
+createOrReplace
+
+	ref table fact_weekly_sales
+
+		/// Sum of weekly sales in US dollars
+		measure 'Total Sales' = SUM(fact_weekly_sales[weekly_sales])
+			formatString: \$#,0
+
+		/// Average sales of one store in one week
+		measure 'Avg Weekly Sales' = AVERAGE(fact_weekly_sales[weekly_sales])
+			formatString: \$#,0
+
+		/// Number of stores with sales in the current filter
+		measure 'Stores' = DISTINCTCOUNT(fact_weekly_sales[store_id])
+			formatString: #,0
+
+		/// Number of weeks in the current filter
+		measure 'Weeks' = DISTINCTCOUNT(fact_weekly_sales[week_date])
+			formatString: #,0
+
+		/// Average store-week sales in holiday weeks
+		measure 'Holiday Week Avg Sales' = CALCULATE(AVERAGE(fact_weekly_sales[weekly_sales]), KEEPFILTERS(fact_weekly_sales[holiday_flag] = 1))
+			formatString: \$#,0
+
+		/// Average store-week sales in normal weeks
+		measure 'Normal Week Avg Sales' = CALCULATE(AVERAGE(fact_weekly_sales[weekly_sales]), KEEPFILTERS(fact_weekly_sales[holiday_flag] = 0))
+			formatString: \$#,0
+
+		/// How much more a holiday week sells than a normal week
+		measure 'Holiday Uplift %' = DIVIDE([Holiday Week Avg Sales], [Normal Week Avg Sales]) - 1
+			formatString: +0.0%;-0.0%;0.0%
+
+		/// Store with the highest total sales in the current filter
+		measure 'Top Store' = MAXX(TOPN(1, VALUES(dim_store[store_name]), [Total Sales]), dim_store[store_name])
+
+		/// Average fuel price (US dollars per gallon)
+		measure 'Avg Fuel Price' = AVERAGE(fact_weekly_sales[fuel_price])
+			formatString: \$0.00
+
+		/// Average regional unemployment rate
+		measure 'Avg Unemployment %' = AVERAGE(fact_weekly_sales[unemployment]) / 100
+			formatString: 0.0%
+
+		/// Average temperature in Celsius
+		measure 'Avg Temperature C' = AVERAGE(fact_weekly_sales[temperature_c])
+			formatString: 0.0
+
+	ref table dq_checks
+
+		/// Number of data quality checks
+		measure 'Checks Run' = COUNTROWS(dq_checks)
+			formatString: #,0
+
+		/// Number of checks that passed
+		measure 'Checks Passed' = CALCULATE(COUNTROWS(dq_checks), dq_checks[status] = "Pass")
+			formatString: #,0
+
+		/// Share of checks that passed
+		measure 'Data Quality Score' = DIVIDE([Checks Passed], [Checks Run])
+			formatString: 0%
+
+	relationship sales_to_store
+		fromColumn: fact_weekly_sales.store_id
+		toColumn: dim_store.store_id
+
+	relationship sales_to_date
+		fromColumn: fact_weekly_sales.week_date
+		toColumn: dim_date.week_date
+
+	/// Governance: a store manager only sees Store 1
+	role 'Store 1 Manager'
+		modelPermission: read
+
+		tablePermission dim_store = [store_id] = 1

@@ -1,0 +1,49 @@
+{
+  "name": "Walmart Blue",
+  "dataColors": ["#0071CE", "#FFC220", "#004C91", "#76C043", "#F47321", "#78B9E7", "#041E42", "#FFE38A"],
+  "background": "#FFFFFF",
+  "foreground": "#041E42",
+  "tableAccent": "#0071CE",
+  "good": "#76C043",
+  "bad": "#DE1C24",
+  "neutral": "#FFC220",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#041E42"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#041E42"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#3E4A5B"},
+    "callout": {"fontFace": "Segoe UI Bold", "fontSize": 26, "color": "#004C91"}
+  },
+  "visualStyles": {
+    "page": {"*": {
+      "background": [{"color": {"solid": {"color": "#EEF5FC"}}, "transparency": 0}],
+      "outspace": [{"color": {"solid": {"color": "#DCEAF8"}}}]
+    }},
+    "*": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#C9DDF2"}}, "radius": 10}],
+      "dropShadow": [{"show": true, "preset": "BottomRight", "transparency": 85}],
+      "title": [{"show": true, "fontColor": {"solid": {"color": "#041E42"}}, "fontSize": 12}]
+    }},
+    "card": {"*": {
+      "labels": [{"color": {"solid": {"color": "#0071CE"}}, "fontSize": 26}],
+      "categoryLabels": [{"color": {"solid": {"color": "#3E4A5B"}}, "fontSize": 11}]
+    }},
+    "cardVisual": {"*": {
+      "value": [{"fontColor": {"solid": {"color": "#0071CE"}}, "fontSize": 26}],
+      "label": [{"fontColor": {"solid": {"color": "#3E4A5B"}}}]
+    }},
+    "slicer": {"*": {
+      "items": [{"fontColor": {"solid": {"color": "#041E42"}}}],
+      "header": [{"fontColor": {"solid": {"color": "#004C91"}}}]
+    }},
+    "tableEx": {"*": {
+      "columnHeaders": [{"backColor": {"solid": {"color": "#0071CE"}}, "fontColor": {"solid": {"color": "#FFFFFF"}}}],
+      "values": [{"backColorSecondary": {"solid": {"color": "#F2F8FD"}}}]
+    }},
+    "textbox": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#0071CE"}}, "transparency": 0}],
+      "border": [{"show": false}],
+      "dropShadow": [{"show": false}]
+    }}
+  }
+}
